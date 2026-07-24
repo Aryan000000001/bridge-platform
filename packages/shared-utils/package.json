@@ -1,0 +1,10 @@
+{
+  "name": "@bridge/shared-utils",
+  "version": "0.1.0",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "echo 'shared-utils build placeholder'",
+    "lint": "echo 'shared-utils lint placeholder'",
+    "typecheck": "echo 'shared-utils typecheck placeholder'"
+  }
+}

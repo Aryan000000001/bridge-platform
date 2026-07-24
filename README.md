@@ -1,0 +1,49 @@
+# BRidge Platform
+
+BRidge is a scalable marketplace platform composed of three product surfaces:
+
+- Customer Platform: BRidge
+- Provider Platform: Work with BRidge
+- Admin Platform: BRidge Admin
+
+## Architecture Overview
+
+This repository is organized as a pnpm + Turborepo monorepo with:
+
+- Apps for customer, provider, and admin experiences
+- A NestJS backend service
+- Shared packages for UI, API contracts, utilities, and validation
+- Database and infrastructure assets for PostgreSQL, Redis, object storage, and deployment
+
+## Repository Structure
+
+- apps/customer-web
+- apps/provider-web
+- apps/admin-dashboard
+- backend
+- packages/ui
+- packages/api-client
+- packages/shared-types
+- packages/shared-utils
+- packages/validation
+- database
+- docs
+- docker
+- scripts
+- infrastructure
+- .github
+
+## Development Setup
+
+1. Install dependencies:
+   pnpm install
+2. Copy environment variables:
+   cp .env.example .env
+3. Start services:
+   docker compose up -d
+4. Run the workspace:
+   pnpm dev
+
+## Notes
+
+This repository contains the initial production-grade architecture foundation only. Application UI, authentication, APIs, and business logic are intentionally not implemented yet.

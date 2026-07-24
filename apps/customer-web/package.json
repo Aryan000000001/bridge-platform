@@ -1,0 +1,11 @@
+{
+  "name": "@bridge/customer-web",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "echo 'customer web build placeholder'",
+    "dev": "echo 'customer web dev placeholder'",
+    "lint": "echo 'customer web lint placeholder'",
+    "typecheck": "echo 'customer web typecheck placeholder'"
+  }
+}

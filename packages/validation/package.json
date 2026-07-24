@@ -1,0 +1,10 @@
+{
+  "name": "@bridge/validation",
+  "version": "0.1.0",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "echo 'validation build placeholder'",
+    "lint": "echo 'validation lint placeholder'",
+    "typecheck": "echo 'validation typecheck placeholder'"
+  }
+}

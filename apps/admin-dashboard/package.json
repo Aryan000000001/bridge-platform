@@ -1,0 +1,11 @@
+{
+  "name": "@bridge/admin-dashboard",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "echo 'admin dashboard build placeholder'",
+    "dev": "echo 'admin dashboard dev placeholder'",
+    "lint": "echo 'admin dashboard lint placeholder'",
+    "typecheck": "echo 'admin dashboard typecheck placeholder'"
+  }
+}

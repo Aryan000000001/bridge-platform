@@ -1,0 +1,10 @@
+{
+  "name": "@bridge/database",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "echo 'database build placeholder'",
+    "lint": "echo 'database lint placeholder'",
+    "typecheck": "echo 'database typecheck placeholder'"
+  }
+}

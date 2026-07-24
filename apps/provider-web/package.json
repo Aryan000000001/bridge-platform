@@ -1,0 +1,11 @@
+{
+  "name": "@bridge/provider-web",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "echo 'provider web build placeholder'",
+    "dev": "echo 'provider web dev placeholder'",
+    "lint": "echo 'provider web lint placeholder'",
+    "typecheck": "echo 'provider web typecheck placeholder'"
+  }
+}
