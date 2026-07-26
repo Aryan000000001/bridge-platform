@@ -6,5 +6,8 @@
     "build": "echo 'validation build placeholder'",
     "lint": "echo 'validation lint placeholder'",
     "typecheck": "echo 'validation typecheck placeholder'"
+  },
+  "dependencies": {
+    "@bridge/shared-config": "workspace:*"
   }
 }

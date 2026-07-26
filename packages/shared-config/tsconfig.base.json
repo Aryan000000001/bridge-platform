@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@bridge/shared-types": ["../shared-types/src"],
+      "@bridge/shared-utils": ["../shared-utils/src"],
+      "@bridge/validation": ["../validation/src"],
+      "@bridge/ui": ["../ui/src"],
+      "@bridge/api-client": ["../api-client/src"]
+    }
+  },
+  "exclude": ["node_modules", "dist", ".turbo"]
+}

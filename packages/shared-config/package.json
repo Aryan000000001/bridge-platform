@@ -1,0 +1,30 @@
+{
+  "name": "@bridge/shared-config",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "echo 'shared config build placeholder'",
+    "lint": "echo 'shared config lint placeholder'",
+    "typecheck": "echo 'shared config typecheck placeholder'"
+  },
+  "exports": {
+    "./tsconfig.base.json": "./tsconfig.base.json",
+    "./eslint": "./eslint/index.mjs",
+    "./prettier": "./prettier/index.cjs",
+    "./tailwind": "./tailwind/tailwind.config.ts",
+    "./env": "./env/index.mjs",
+    "./build": "./build/turbo.json"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  },
+  "files": [
+    "eslint",
+    "prettier",
+    "tailwind",
+    "env",
+    "build",
+    "tsconfig.base.json"
+  ]
+}

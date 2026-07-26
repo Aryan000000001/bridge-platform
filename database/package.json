@@ -6,5 +6,8 @@
     "build": "echo 'database build placeholder'",
     "lint": "echo 'database lint placeholder'",
     "typecheck": "echo 'database typecheck placeholder'"
+  },
+  "dependencies": {
+    "@bridge/shared-config": "workspace:*"
   }
 }

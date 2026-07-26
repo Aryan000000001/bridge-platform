@@ -6,5 +6,8 @@
     "build": "echo 'api-client build placeholder'",
     "lint": "echo 'api-client lint placeholder'",
     "typecheck": "echo 'api-client typecheck placeholder'"
+  },
+  "dependencies": {
+    "@bridge/shared-config": "workspace:*"
   }
 }

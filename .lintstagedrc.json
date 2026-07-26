@@ -1,3 +1,5 @@
 {
-  "*.{ts,tsx,js,jsx,json,md}": ["prettier --write"]
+  "*.{ts,tsx,js,jsx,json,md}": [
+    "prettier --write --config ./packages/shared-config/prettier/index.cjs"
+  ]
 }

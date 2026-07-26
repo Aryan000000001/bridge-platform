@@ -6,5 +6,8 @@
     "build": "echo 'shared-utils build placeholder'",
     "lint": "echo 'shared-utils lint placeholder'",
     "typecheck": "echo 'shared-utils typecheck placeholder'"
+  },
+  "dependencies": {
+    "@bridge/shared-config": "workspace:*"
   }
 }

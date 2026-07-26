@@ -2,9 +2,8 @@ node_modules
 .turbo
 coverage
 .dist
-.env
-.env.local
-.env.*.local
+.env*
+!.env.example
 *.tsbuildinfo
 pnpm-lock.yaml
 .DS_Store

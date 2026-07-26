@@ -6,5 +6,8 @@
     "build": "echo 'ui build placeholder'",
     "lint": "echo 'ui lint placeholder'",
     "typecheck": "echo 'ui typecheck placeholder'"
+  },
+  "dependencies": {
+    "@bridge/shared-config": "workspace:*"
   }
 }

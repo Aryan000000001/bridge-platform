@@ -7,5 +7,8 @@
     "dev": "echo 'provider web dev placeholder'",
     "lint": "echo 'provider web lint placeholder'",
     "typecheck": "echo 'provider web typecheck placeholder'"
+  },
+  "dependencies": {
+    "@bridge/shared-config": "workspace:*"
   }
 }
