@@ -1,5 +1,5 @@
-import { Wrench, type LucideIcon } from 'lucide-react';
 export type JobStatus = 'New Request' | 'Accepted' | 'Active' | 'Completed';
+export type JobIcon = 'wrench';
 export type Job = {
   id: string;
   customer: string;
@@ -12,7 +12,7 @@ export type Job = {
   issue: string;
   eta?: string;
   images: string[];
-  icon: LucideIcon;
+  icon: JobIcon;
 };
 export const jobs: Job[] = [
   {
@@ -26,7 +26,7 @@ export const jobs: Job[] = [
     status: 'New Request',
     issue: 'AC is cooling slowly and making a rattling sound after a few minutes.',
     images: ['from-cyan-100 to-blue-200', 'from-slate-200 to-slate-300'],
-    icon: Wrench,
+    icon: 'wrench',
   },
   {
     id: 'JB-3475',
@@ -40,7 +40,7 @@ export const jobs: Job[] = [
     eta: '35 minutes',
     issue: 'New ceiling fan needs installation in the bedroom.',
     images: ['from-amber-100 to-orange-200'],
-    icon: Wrench,
+    icon: 'wrench',
   },
   {
     id: 'JB-3469',
@@ -54,7 +54,7 @@ export const jobs: Job[] = [
     eta: 'Arrived',
     issue: 'Two switches have stopped working in the living room.',
     images: ['from-violet-100 to-fuchsia-200'],
-    icon: Wrench,
+    icon: 'wrench',
   },
   {
     id: 'JB-3431',
@@ -67,7 +67,7 @@ export const jobs: Job[] = [
     status: 'Completed',
     issue: 'Annual electrical safety check requested.',
     images: [],
-    icon: Wrench,
+    icon: 'wrench',
   },
 ];
 export const getJob = (id: string) => jobs.find((job) => job.id === id) ?? jobs[0];

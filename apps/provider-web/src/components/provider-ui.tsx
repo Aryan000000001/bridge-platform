@@ -1,6 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
-import { Check, ChevronRight, Clock3, MapPin, Star } from 'lucide-react';
+import { Check, ChevronRight, Clock3, MapPin, Star, Wrench, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import type { Job, JobStatus } from '@/lib/data';
 const badge: Record<JobStatus, string> = {
@@ -9,6 +9,9 @@ const badge: Record<JobStatus, string> = {
   Active: 'bg-violet-50 text-violet-700',
   Completed: 'bg-emerald-50 text-emerald-700',
 };
+const jobIcons = {
+  wrench: Wrench,
+} satisfies Record<Job['icon'], LucideIcon>;
 export function StatusBadge({ status }: { status: JobStatus }) {
   return (
     <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${badge[status]}`}>
@@ -17,6 +20,7 @@ export function StatusBadge({ status }: { status: JobStatus }) {
   );
 }
 export function JobCard({ job }: { job: Job }) {
+  const JobIcon = jobIcons[job.icon];
   return (
     <motion.article
       whileHover={{ y: -3 }}
@@ -25,7 +29,10 @@ export function JobCard({ job }: { job: Job }) {
       <div className="flex justify-between gap-3">
         <div>
           <p className="text-xs text-slate-500">{job.id}</p>
-          <h3 className="mt-1 font-semibold">{job.service}</h3>
+          <h3 className="mt-1 flex items-center gap-2 font-semibold">
+            <JobIcon aria-hidden size={16} />
+            {job.service}
+          </h3>
           <p className="mt-1 text-sm text-slate-500">{job.customer}</p>
         </div>
         <StatusBadge status={job.status} />

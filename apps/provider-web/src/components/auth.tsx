@@ -2,7 +2,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
 import { useForm } from 'react-hook-form';
-import type { InputHTMLAttributes } from 'react';
+import type { ComponentPropsWithoutRef } from 'react';
 import { z } from 'zod';
 const login = z.object({
   phone: z.string().min(10, 'Enter a valid mobile number.'),
@@ -18,7 +18,8 @@ const signup = z.object({
   password: z.string().min(8),
 });
 const otp = z.object({ code: z.string().length(6, 'Enter all 6 digits.') });
-const Field = ({ label, ...p }: InputHTMLAttributes<HTMLInputElement> & { label: string }) => (
+const authSchema = z.union([login, signup, otp]);
+const Field = ({ label, ...p }: ComponentPropsWithoutRef<'input'> & { label: string }) => (
   <label className="block text-sm font-semibold">
     {label}
     <input
@@ -28,8 +29,7 @@ const Field = ({ label, ...p }: InputHTMLAttributes<HTMLInputElement> & { label:
   </label>
 );
 export function Auth({ type }: { type: 'login' | 'signup' | 'otp' }) {
-  const schema = type === 'login' ? login : type === 'signup' ? signup : otp;
-  const form = useForm({ resolver: zodResolver(schema) });
+  const form = useForm({ resolver: zodResolver(authSchema) });
   const title =
     type === 'login'
       ? 'Welcome back'
