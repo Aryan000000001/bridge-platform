@@ -35,7 +35,7 @@ export class AuthController {
     const result = await this.auth.login(dto);
     if ('refreshToken' in result) {
       this.setRefresh(response, result.refreshToken);
-      const { refreshToken, ...body } = result;
+      const { refreshToken: _refreshToken, ...body } = result;
       return body;
     }
     return result;
@@ -47,7 +47,7 @@ export class AuthController {
   ) {
     const result = await this.auth.verifyOtp(request.user.sub, dto.code, dto.purpose);
     this.setRefresh(response, result.refreshToken);
-    const { refreshToken, ...body } = result;
+    const { refreshToken: _refreshToken, ...body } = result;
     return body;
   }
   @Post('refresh') @HttpCode(200) async refresh(
@@ -56,7 +56,7 @@ export class AuthController {
   ) {
     const result = await this.auth.refresh(request.cookies?.bridge_refresh);
     this.setRefresh(response, result.refreshToken);
-    const { refreshToken, ...body } = result;
+    const { refreshToken: _refreshToken, ...body } = result;
     return body;
   }
   @Post('logout') @HttpCode(204) async logout(
