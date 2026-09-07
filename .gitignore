@@ -8,3 +8,8 @@ coverage
 *.tsbuildinfo
 pnpm-lock.yaml
 .DS_Store
+# Package manager cache
+.pnpm-store/
+
+# Build output
+**/dist/
