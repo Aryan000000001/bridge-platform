@@ -3,12 +3,43 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "build": "echo 'customer web build placeholder'",
-    "dev": "echo 'customer web dev placeholder'",
-    "lint": "echo 'customer web lint placeholder'",
-    "typecheck": "echo 'customer web typecheck placeholder'"
+    "build": "next build",
+    "dev": "next dev",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "type-check": "tsc --noEmit",
+    "clean": "node -e \"for (const target of ['.next', '.turbo', 'tsconfig.tsbuildinfo']) require('node:fs').rmSync(target, { recursive: true, force: true });\""
   },
   "dependencies": {
-    "@bridge/shared-config": "workspace:*"
+    "@bridge/api-client": "workspace:*",
+    "@bridge/shared-config": "workspace:*",
+    "@bridge/shared-types": "workspace:*",
+    "@bridge/shared-utils": "workspace:*",
+    "@bridge/ui": "workspace:*",
+    "@bridge/validation": "workspace:*",
+    "@hookform/resolvers": "^5.0.0",
+    "@tanstack/react-query": "^5.66.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.0.0",
+    "lucide-react": "^0.468.0",
+    "next": "^15.5.0",
+    "next-themes": "^0.4.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.54.0",
+    "socket.io-client": "^4.8.3",
+    "sonner": "^2.0.0",
+    "tailwind-merge": "^3.0.0",
+    "zod": "^3.24.0",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@next/eslint-plugin-next": "^15.5.0",
+    "@types/node": "^22.10.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17"
   }
 }

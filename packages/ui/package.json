@@ -1,13 +1,26 @@
 {
   "name": "@bridge/ui",
   "version": "0.1.0",
-  "main": "src/index.ts",
+  "main": "src/index.tsx",
+  "types": "src/index.tsx",
+  "exports": {
+    ".": "./src/index.tsx"
+  },
   "scripts": {
-    "build": "echo 'ui build placeholder'",
+    "build": "tsc --build --pretty false",
     "lint": "echo 'ui lint placeholder'",
-    "typecheck": "echo 'ui typecheck placeholder'"
+    "typecheck": "tsc --noEmit",
+    "type-check": "tsc --noEmit",
+    "clean": "node -e \"for (const target of ['dist', '.turbo', 'tsconfig.tsbuildinfo']) require('node:fs').rmSync(target, { recursive: true, force: true });\"",
+    "test": "node --test"
   },
   "dependencies": {
     "@bridge/shared-config": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0"
   }
 }

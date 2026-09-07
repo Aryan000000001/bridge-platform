@@ -3,12 +3,40 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "build": "echo 'admin dashboard build placeholder'",
-    "dev": "echo 'admin dashboard dev placeholder'",
-    "lint": "echo 'admin dashboard lint placeholder'",
-    "typecheck": "echo 'admin dashboard typecheck placeholder'"
+    "build": "next build",
+    "dev": "next dev",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "type-check": "tsc --noEmit",
+    "clean": "node -e \"for (const target of ['.next', '.turbo', 'tsconfig.tsbuildinfo']) require('node:fs').rmSync(target, { recursive: true, force: true });\"",
+    "test": "node --test"
   },
   "dependencies": {
-    "@bridge/shared-config": "workspace:*"
+    "@bridge/api-client": "workspace:*",
+    "@bridge/shared-config": "workspace:*",
+    "@bridge/shared-types": "workspace:*",
+    "@bridge/shared-utils": "workspace:*",
+    "@bridge/ui": "workspace:*",
+    "@bridge/validation": "workspace:*",
+    "@hookform/resolvers": "^5.0.0",
+    "@tanstack/react-query": "^5.66.0",
+    "framer-motion": "^12.0.0",
+    "lucide-react": "^0.468.0",
+    "next": "^15.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.54.0",
+    "recharts": "^2.15.0",
+    "zod": "^3.24.0",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@next/eslint-plugin-next": "^15.5.0",
+    "@types/node": "^22.10.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17"
   }
 }

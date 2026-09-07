@@ -4,16 +4,22 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "build": "echo 'shared config build placeholder'",
+    "build": "tsc --build --pretty false",
     "lint": "echo 'shared config lint placeholder'",
-    "typecheck": "echo 'shared config typecheck placeholder'"
+    "typecheck": "tsc --noEmit",
+    "type-check": "tsc --noEmit",
+    "clean": "node -e \"for (const target of ['dist', '.turbo', 'tsconfig.tsbuildinfo']) require('node:fs').rmSync(target, { recursive: true, force: true });\"",
+    "test": "node --test"
   },
   "exports": {
     "./tsconfig.base.json": "./tsconfig.base.json",
     "./eslint": "./eslint/index.mjs",
     "./prettier": "./prettier/index.cjs",
     "./tailwind": "./tailwind/tailwind.config.ts",
-    "./env": "./env/index.mjs",
+    "./env": {
+      "types": "./env/index.d.ts",
+      "import": "./env/index.mjs"
+    },
     "./build": "./build/turbo.json"
   },
   "dependencies": {

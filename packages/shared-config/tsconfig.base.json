@@ -15,11 +15,20 @@
     "declarationMap": true,
     "baseUrl": ".",
     "paths": {
-      "@bridge/shared-types": ["../shared-types/src"],
-      "@bridge/shared-utils": ["../shared-utils/src"],
-      "@bridge/validation": ["../validation/src"],
-      "@bridge/ui": ["../ui/src"],
-      "@bridge/api-client": ["../api-client/src"]
+      "@bridge/ui": ["../ui/src/index.ts"],
+      "@bridge/ui/*": ["../ui/src/*"],
+      "@bridge/types": ["../shared-types/src/index.ts"],
+      "@bridge/types/*": ["../shared-types/src/*"],
+      "@bridge/shared-types": ["../shared-types/src/index.ts"],
+      "@bridge/shared-types/*": ["../shared-types/src/*"],
+      "@bridge/utils": ["../shared-utils/src/index.ts"],
+      "@bridge/utils/*": ["../shared-utils/src/*"],
+      "@bridge/shared-utils": ["../shared-utils/src/index.ts"],
+      "@bridge/shared-utils/*": ["../shared-utils/src/*"],
+      "@bridge/validation": ["../validation/src/index.ts"],
+      "@bridge/validation/*": ["../validation/src/*"],
+      "@bridge/api-client": ["../api-client/src/index.ts"],
+      "@bridge/api-client/*": ["../api-client/src/*"]
     }
   },
   "exclude": ["node_modules", "dist", ".turbo"]

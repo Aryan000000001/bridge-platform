@@ -1,0 +1,16 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/shared-config" },
+    { "path": "./packages/ui" },
+    { "path": "./packages/shared-types" },
+    { "path": "./packages/shared-utils" },
+    { "path": "./packages/validation" },
+    { "path": "./packages/api-client" },
+    { "path": "./database" },
+    { "path": "./backend" },
+    { "path": "./apps/customer-web" },
+    { "path": "./apps/provider-web" },
+    { "path": "./apps/admin-dashboard" }
+  ]
+}

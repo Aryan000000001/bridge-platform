@@ -2,12 +2,31 @@
   "name": "@bridge/database",
   "private": true,
   "version": "0.1.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "scripts": {
-    "build": "echo 'database build placeholder'",
+    "build": "tsc --build --pretty false",
     "lint": "echo 'database lint placeholder'",
-    "typecheck": "echo 'database typecheck placeholder'"
+    "typecheck": "tsc --noEmit",
+    "type-check": "tsc --noEmit",
+    "clean": "node -e \"for (const target of ['dist', '.turbo', 'tsconfig.tsbuildinfo']) require('node:fs').rmSync(target, { recursive: true, force: true });\"",
+    "test": "node --test",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
-    "@bridge/shared-config": "workspace:*"
+    "@bridge/shared-config": "workspace:*",
+    "@prisma/client": "^5.10.0"
+  },
+  "devDependencies": {
+    "prisma": "^5.10.0",
+    "@types/node": "^20.0.0",
+    "tsx": "^4.7.1"
   }
 }

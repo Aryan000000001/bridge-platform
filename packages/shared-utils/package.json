@@ -3,9 +3,12 @@
   "version": "0.1.0",
   "main": "src/index.ts",
   "scripts": {
-    "build": "echo 'shared-utils build placeholder'",
+    "build": "tsc --build --pretty false",
     "lint": "echo 'shared-utils lint placeholder'",
-    "typecheck": "echo 'shared-utils typecheck placeholder'"
+    "typecheck": "tsc --noEmit",
+    "type-check": "tsc --noEmit",
+    "clean": "node -e \"for (const target of ['dist', '.turbo', 'tsconfig.tsbuildinfo']) require('node:fs').rmSync(target, { recursive: true, force: true });\"",
+    "test": "node --test"
   },
   "dependencies": {
     "@bridge/shared-config": "workspace:*"
