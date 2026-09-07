@@ -42,6 +42,7 @@ model User {
   assignedServices Service[] @relation("AssignedProvider")
   customerBookings Booking[] @relation("CustomerBookings")
   providerBookings Booking[] @relation("ProviderBookings")
+  @@index([role, createdAt])
 }
 
 model Booking {
@@ -69,6 +70,7 @@ model Booking {
   conversation Conversation?
   @@index([providerId,scheduledAt,status])
   @@index([customerId,createdAt])
+  @@index([createdAt,status])
 }
 
 model Conversation {
@@ -115,6 +117,7 @@ model Review {
 
   @@index([providerId, removedAt, reportedAt, createdAt])
   @@index([serviceId, rating])
+  @@index([createdAt, reportedAt])
 }
 
 model ReviewHelpful {
@@ -149,6 +152,7 @@ model Payment {
   audits                   PaymentAudit[]
 
   @@index([bookingId, status])
+  @@index([createdAt, status])
 }
 
 model Refund {

@@ -10,6 +10,8 @@ import { PaymentsModule } from './payments/payments.module';
 import { ReviewsModule } from './reviews/reviews.module';
 import { ChatModule } from './chat/chat.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
+import { AdminModule } from './admin/admin.module';
+import { AnalyticsModule } from './analytics/analytics.module';
 
 @Module({
   imports: [
@@ -24,6 +26,8 @@ import { NotificationsModule } from './modules/notifications/notifications.modul
     ReviewsModule,
     ChatModule,
     NotificationsModule,
+    AdminModule,
+    AnalyticsModule,
   ],
 })
 export class AppModule {}

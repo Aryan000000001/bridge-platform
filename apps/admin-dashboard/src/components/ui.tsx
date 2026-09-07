@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import {
   Bell,
   ChartNoAxesCombined,
+  ChartLine,
   CreditCard,
   LayoutDashboard,
   Menu,
@@ -16,6 +17,7 @@ import { usePathname } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
 const nav = [
   ['Dashboard', '/dashboard', LayoutDashboard],
+  ['Analytics', '/analytics', ChartLine],
   ['Customers', '/customers', Users],
   ['Providers', '/providers', Wrench],
   ['Bookings', '/bookings', ChartNoAxesCombined],
