@@ -448,14 +448,14 @@ importers:
         specifier: workspace:*
         version: link:../packages/shared-config
       '@prisma/client':
-        specifier: ^5.10.0
+        specifier: 5.22.0
         version: 5.22.0(prisma@5.22.0)
     devDependencies:
       '@types/node':
         specifier: ^20.0.0
         version: 20.19.43
       prisma:
-        specifier: ^5.10.0
+        specifier: 5.22.0
         version: 5.22.0
       tsx:
         specifier: ^4.7.1
