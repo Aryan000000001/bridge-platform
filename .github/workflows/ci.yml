@@ -16,6 +16,7 @@ jobs:
           node-version: 20
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @bridge/database run prisma:generate
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm --filter @bridge/database exec prisma validate

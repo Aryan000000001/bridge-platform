@@ -5,13 +5,14 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc --build --pretty false",
+    "build": "pnpm run prisma:generate && tsc --build --pretty false",
     "lint": "echo 'database lint placeholder'",
-    "typecheck": "tsc --noEmit",
-    "type-check": "tsc --noEmit",
+    "typecheck": "pnpm run prisma:generate && tsc --noEmit",
+    "type-check": "pnpm run prisma:generate && tsc --noEmit",
     "clean": "node -e \"for (const target of ['dist', '.turbo', 'tsconfig.tsbuildinfo']) require('node:fs').rmSync(target, { recursive: true, force: true });\"",
     "test": "node --test",
-    "db:generate": "prisma generate",
+    "prisma:generate": "prisma generate --schema prisma/schema.prisma",
+    "db:generate": "pnpm run prisma:generate",
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
@@ -22,10 +23,10 @@
   },
   "dependencies": {
     "@bridge/shared-config": "workspace:*",
-    "@prisma/client": "^5.10.0"
+    "@prisma/client": "5.22.0"
   },
   "devDependencies": {
-    "prisma": "^5.10.0",
+    "prisma": "5.22.0",
     "@types/node": "^20.0.0",
     "tsx": "^4.7.1"
   }
