@@ -39,9 +39,11 @@ This repository is organized as a pnpm + Turborepo monorepo with:
    pnpm install
 2. Copy environment variables:
    cp .env.example .env
-3. Start services:
+3. Link the root environment file for Prisma CLI commands:
+   pnpm prepare
+4. Start services:
    docker compose up -d
-4. Run the workspace:
+5. Run the workspace:
    pnpm dev
 
 ## Notes

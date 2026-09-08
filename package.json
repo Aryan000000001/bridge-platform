@@ -17,7 +17,8 @@
     "type-check": "turbo run type-check",
     "test": "turbo run test",
     "clean": "turbo run clean",
-    "prepare": "husky install"
+    "prisma:env-link": "node scripts/link-prisma-env.cjs",
+    "prepare": "pnpm run prisma:env-link && husky install"
   },
   "devDependencies": {
     "@bridge/shared-config": "workspace:*",
