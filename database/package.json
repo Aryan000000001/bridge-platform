@@ -7,8 +7,8 @@
   "scripts": {
     "build": "pnpm run prisma:generate && tsc --build --pretty false",
     "lint": "echo 'database lint placeholder'",
-    "typecheck": "pnpm run prisma:generate && tsc --noEmit",
-    "type-check": "pnpm run prisma:generate && tsc --noEmit",
+    "typecheck": "pnpm run prisma:generate && tsc --build --pretty false",
+    "type-check": "pnpm run prisma:generate && tsc --build --pretty false",
     "clean": "node -e \"for (const target of ['dist', '.turbo', 'tsconfig.tsbuildinfo']) require('node:fs').rmSync(target, { recursive: true, force: true });\"",
     "test": "node --test",
     "prisma:generate": "prisma generate --schema prisma/schema.prisma",

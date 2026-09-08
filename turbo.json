@@ -11,7 +11,8 @@
     },
     "type-check": {
       "dependsOn": ["^type-check", "@bridge/database#prisma:generate"],
-      "outputs": []
+      "outputs": [],
+      "cache": false
     },
     "test": {
       "dependsOn": ["^build"],

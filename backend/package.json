@@ -3,15 +3,15 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "build": "pnpm --filter @bridge/database run prisma:generate && nest build",
+    "build": "pnpm --filter @bridge/database run build && nest build",
     "format": "prettier --write \"src/**/*.ts\"",
     "start": "nest start",
     "dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\"",
-    "typecheck": "pnpm --filter @bridge/database run prisma:generate && tsc --noEmit",
-    "type-check": "pnpm --filter @bridge/database run prisma:generate && tsc --noEmit",
+    "typecheck": "pnpm --filter @bridge/database run build && tsc --noEmit",
+    "type-check": "pnpm --filter @bridge/database run build && tsc --noEmit",
     "clean": "node -e \"for (const target of ['dist', '.turbo', 'tsconfig.tsbuildinfo']) require('node:fs').rmSync(target, { recursive: true, force: true });\"",
     "test": "node --test"
   },
