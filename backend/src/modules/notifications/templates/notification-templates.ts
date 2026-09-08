@@ -1,7 +1,8 @@
 import { NotificationCategory, NotificationType } from '@prisma/client';
 import { baseEmailLayout } from './email-layout';
+import { appConfig } from '../../../config/app.config';
 
-const APP_URL = process.env.APP_URL ?? 'http://localhost:3000';
+const APP_URL = appConfig.appUrl;
 
 export interface NotificationTemplate {
   category: NotificationCategory;

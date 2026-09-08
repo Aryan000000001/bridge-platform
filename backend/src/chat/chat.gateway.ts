@@ -8,8 +8,9 @@ import {
 import { Server, Socket } from 'socket.io';
 import { JwtService } from '@nestjs/jwt';
 import { ChatService } from './chat.service';
+import { appConfig } from '../config/app.config';
 @WebSocketGateway({
-  cors: { origin: process.env.APP_URL ?? 'http://localhost:3000', credentials: true },
+  cors: { origin: appConfig.allowedOrigins, credentials: true },
 })
 export class ChatGateway {
   @WebSocketServer() server!: Server;

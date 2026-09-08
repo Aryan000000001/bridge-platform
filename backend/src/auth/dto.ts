@@ -1,4 +1,4 @@
-import { IsEmail, IsEnum, IsOptional, IsString, Matches, MinLength } from 'class-validator';
+import { IsEmail, IsEnum, IsIn, IsOptional, IsString, Matches, MinLength } from 'class-validator';
 import { Role } from '@prisma/client';
 
 export class SignupDto {
@@ -15,7 +15,8 @@ export class LoginDto {
 }
 export class VerifyOtpDto {
   @Matches(/^\d{6}$/) code!: string;
-  @IsOptional() @IsString() purpose?: string;
+  @IsOptional() @IsIn(['email-verification', 'phone-verification']) purpose?:
+    'email-verification' | 'phone-verification';
 }
 export class ForgotPasswordDto {
   @IsString() identifier!: string;

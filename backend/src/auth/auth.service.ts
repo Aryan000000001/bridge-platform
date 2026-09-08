@@ -5,14 +5,20 @@ import {
   UnauthorizedException,
   HttpException,
   HttpStatus,
+  Inject,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from '@bridge/database';
 import { Role, User } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
-import { randomBytes } from 'crypto';
+import { randomBytes, randomUUID } from 'crypto';
 import { appConfig } from '../config/app.config';
 import { LoginDto, SignupDto } from './dto';
+import {
+  EMAIL_PROVIDER,
+  EmailProvider,
+} from '../modules/notifications/email/email-provider.interface';
+import { OtpSmsService } from './otp-sms.service';
 
 const OTP_MINUTES = 10;
 const MAX_ATTEMPTS = 5;
@@ -27,6 +33,8 @@ export class AuthService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly jwt: JwtService,
+    @Inject(EMAIL_PROVIDER) private readonly email: EmailProvider,
+    private readonly sms: OtpSmsService,
   ) {}
   private publicUser(user: User): PublicUser {
     const { id, email, phone, firstName, lastName, role, emailVerified, phoneVerified } = user;
@@ -45,16 +53,30 @@ export class AuthService {
     });
     return code;
   }
+  private async sendOtp(user: Pick<User, 'id' | 'email' | 'firstName'>, purpose: string) {
+    const code = await this.createOtp(user.id, purpose);
+    const subject =
+      purpose === 'password-reset' ? 'Reset your BRidge password' : 'Verify your BRidge account';
+    await this.email.send({
+      to: user.email,
+      subject,
+      html: `<p>Hello ${user.firstName},</p><p>Your BRidge verification code is <strong>${code}</strong>. It expires in ${OTP_MINUTES} minutes.</p>`,
+    });
+    return code;
+  }
   private async tokens(user: User) {
     const payload = { sub: user.id, role: user.role, email: user.email };
     const accessToken = await this.jwt.signAsync(payload, {
       expiresIn: appConfig.jwtAccessExpiresIn as never,
     });
-    const refreshToken = randomBytes(48).toString('base64url');
+    const sessionId = randomUUID();
+    const refreshSecret = randomBytes(48).toString('base64url');
+    const refreshToken = `${sessionId}.${refreshSecret}`;
     await this.prisma.session.create({
       data: {
+        id: sessionId,
         userId: user.id,
-        refreshTokenHash: await bcrypt.hash(refreshToken, 10),
+        refreshTokenHash: await bcrypt.hash(refreshSecret, 10),
         expiresAt: new Date(Date.now() + appConfig.jwtRefreshExpiresInDays * 86_400_000),
       },
     });
@@ -82,7 +104,9 @@ export class AuthService {
         role: input.role ?? Role.CUSTOMER,
       },
     });
-    const code = await this.createOtp(user.id, 'email-verification');
+    const code = await this.sendOtp(user, 'email-verification');
+    if (user.phone)
+      await this.sms.send(user.phone, await this.createOtp(user.id, 'phone-verification'));
     return {
       user: this.publicUser(user),
       verificationRequired: true,
@@ -147,7 +171,7 @@ export class AuthService {
       data: { failedLoginAttempts: 0, lockedUntil: null },
     });
     if (!user.emailVerified) {
-      const code = await this.createOtp(user.id, 'email-verification');
+      const code = await this.sendOtp(user, 'email-verification');
       return {
         verificationRequired: true,
         user: this.publicUser(user),
@@ -162,26 +186,26 @@ export class AuthService {
   }
   async refresh(refreshToken?: string) {
     if (!refreshToken) throw new UnauthorizedException('Refresh token is required');
-    const sessions = await this.prisma.session.findMany({
-      where: { expiresAt: { gt: new Date() } },
+    const [sessionId, refreshSecret] = refreshToken.split('.');
+    if (!sessionId || !refreshSecret)
+      throw new UnauthorizedException('Refresh token is invalid or expired');
+    const session = await this.prisma.session.findFirst({
+      where: { id: sessionId, expiresAt: { gt: new Date() } },
       include: { user: true },
     });
-    for (const session of sessions) {
-      if (await bcrypt.compare(refreshToken, session.refreshTokenHash)) {
-        await this.prisma.session.delete({ where: { id: session.id } });
-        return this.tokens(session.user);
-      }
+    if (session && (await bcrypt.compare(refreshSecret, session.refreshTokenHash))) {
+      await this.prisma.session.delete({ where: { id: session.id } });
+      return this.tokens(session.user);
     }
     throw new UnauthorizedException('Refresh token is invalid or expired');
   }
   async logout(refreshToken?: string) {
     if (!refreshToken) return;
-    const sessions = await this.prisma.session.findMany();
-    for (const session of sessions)
-      if (await bcrypt.compare(refreshToken, session.refreshTokenHash)) {
-        await this.prisma.session.delete({ where: { id: session.id } });
-        break;
-      }
+    const [sessionId, refreshSecret] = refreshToken.split('.');
+    if (!sessionId || !refreshSecret) return;
+    const session = await this.prisma.session.findUnique({ where: { id: sessionId } });
+    if (session && (await bcrypt.compare(refreshSecret, session.refreshTokenHash)))
+      await this.prisma.session.delete({ where: { id: session.id } });
   }
   async forgotPassword(identifier: string) {
     const user = await this.prisma.user.findFirst({
@@ -193,6 +217,11 @@ export class AuthService {
       { sub: user.id, purpose: 'password-reset', code },
       { expiresIn: '10m' },
     );
+    await this.email.send({
+      to: user.email,
+      subject: 'Reset your BRidge password',
+      html: `<p>Hello ${user.firstName},</p><p>Use this secure link within 10 minutes to reset your password:</p><p><a href="${appConfig.appUrl}/reset-password?token=${encodeURIComponent(resetToken)}">Reset password</a></p>`,
+    });
     return appConfig.env !== 'production' ? { developmentResetToken: resetToken } : {};
   }
   async resetPassword(resetToken: string, password: string) {

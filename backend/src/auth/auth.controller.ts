@@ -10,6 +10,7 @@ import {
   VerifyOtpDto,
 } from './dto';
 import { JwtAuthGuard } from './jwt-auth.guard';
+import { VerificationTokenGuard } from './verification-token.guard';
 import { appConfig } from '../config/app.config';
 
 type AuthRequest = Request & { user: { sub: string } };
@@ -19,8 +20,9 @@ export class AuthController {
   private setRefresh(response: Response, token: string) {
     response.cookie('bridge_refresh', token, {
       httpOnly: true,
-      secure: appConfig.env === 'production',
-      sameSite: 'lax',
+      secure: appConfig.isProduction,
+      sameSite: appConfig.cookieSameSite,
+      domain: appConfig.cookieDomain,
       path: '/auth',
       maxAge: appConfig.jwtRefreshExpiresInDays * 86_400_000,
     });
@@ -40,7 +42,7 @@ export class AuthController {
     }
     return result;
   }
-  @Post('verify-otp') @UseGuards(JwtAuthGuard) async verifyOtp(
+  @Post('verify-otp') @UseGuards(VerificationTokenGuard) async verifyOtp(
     @Req() request: AuthRequest,
     @Body() dto: VerifyOtpDto,
     @Res({ passthrough: true }) response: Response,
@@ -64,7 +66,12 @@ export class AuthController {
     @Res({ passthrough: true }) response: Response,
   ) {
     await this.auth.logout(request.cookies?.bridge_refresh);
-    response.clearCookie('bridge_refresh', { path: '/auth' });
+    response.clearCookie('bridge_refresh', {
+      path: '/auth',
+      secure: appConfig.isProduction,
+      sameSite: appConfig.cookieSameSite,
+      domain: appConfig.cookieDomain,
+    });
   }
   @Post('forgot-password') @HttpCode(200) async forgotPassword(@Body() dto: ForgotPasswordDto) {
     await this.auth.forgotPassword(dto.identifier);

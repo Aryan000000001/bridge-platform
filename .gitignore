@@ -6,7 +6,6 @@ coverage
 .env*
 !.env.example
 *.tsbuildinfo
-pnpm-lock.yaml
 .DS_Store
 # Package manager cache
 .pnpm-store/

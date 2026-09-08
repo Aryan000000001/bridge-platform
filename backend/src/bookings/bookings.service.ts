@@ -16,6 +16,25 @@ export class BookingsService {
     });
     if (!service) throw new NotFoundException('Service not found');
     const providerId = d.providerId ?? service.providerId;
+    if (providerId) {
+      const provider = await this.p.user.findFirst({
+        where: {
+          id: providerId,
+          role: 'PROVIDER',
+          providerProfile: { is: { status: 'APPROVED' } },
+        },
+        select: { id: true },
+      });
+      if (!provider) throw new BadRequestException('Select an approved provider');
+      if (service.providerId && service.providerId !== providerId)
+        throw new BadRequestException('This service is not offered by the selected provider');
+    }
+    if (d.addressId) {
+      const address = await this.p.address.findFirst({
+        where: { id: d.addressId, userId: customerId },
+      });
+      if (!address) throw new BadRequestException('Select one of your saved addresses');
+    }
     const scheduledAt = new Date(d.scheduledAt);
     if (Number.isNaN(+scheduledAt) || scheduledAt <= new Date())
       throw new BadRequestException('Choose a future time slot');
@@ -65,9 +84,19 @@ export class BookingsService {
       (role === 'CUSTOMER' && b.customerId !== userId)
     )
       throw new ForbiddenException();
-    if (status === 'CANCELLED')
+    if (status === 'CANCELLED') {
+      if (!['PENDING', 'CONFIRMED'].includes(b.status))
+        throw new BadRequestException('This booking can no longer be cancelled');
       return this.p.booking.update({ where: { id }, data: { status, cancelledAt: new Date() } });
+    }
     if (role !== 'PROVIDER') throw new ForbiddenException();
+    const transitions: Record<string, string[]> = {
+      PENDING: ['CONFIRMED'],
+      CONFIRMED: ['IN_PROGRESS'],
+      IN_PROGRESS: ['COMPLETED'],
+    };
+    if (!transitions[b.status]?.includes(status))
+      throw new BadRequestException('Invalid booking status transition');
     const updated = await this.p.booking.update({ where: { id }, data: { status } });
     if (status === 'COMPLETED')
       await this.p.invoice.upsert({

@@ -3,6 +3,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { EMAIL_PROVIDER } from './email-provider.interface';
 import { SmtpEmailProvider } from './smtp-email.provider';
 import { ConsoleEmailProvider } from './console-email.provider';
+import { appConfig } from '../../../config/app.config';
 
 @Module({
   imports: [ConfigModule],
@@ -11,9 +12,9 @@ import { ConsoleEmailProvider } from './console-email.provider';
       provide: EMAIL_PROVIDER,
       inject: [ConfigService],
       useFactory: (config: ConfigService) => {
-        return config.get<string>('SMTP_HOST')
-          ? new SmtpEmailProvider(config)
-          : new ConsoleEmailProvider();
+        if (config.get<string>('SMTP_HOST')) return new SmtpEmailProvider(config);
+        if (appConfig.isProduction) throw new Error('SMTP_HOST must be configured in production');
+        return new ConsoleEmailProvider();
       },
     },
   ],

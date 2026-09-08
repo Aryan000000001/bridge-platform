@@ -14,7 +14,13 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard';
 import { Roles } from '../auth/roles.decorator';
 import { Role } from '@prisma/client';
-import { AddressDto, AdminUserDto, ProviderProfileDto, UpdateProfileDto } from './users.dto';
+import {
+  AddressDto,
+  AdminUserDto,
+  AvatarDto,
+  ProviderProfileDto,
+  UpdateProfileDto,
+} from './users.dto';
 import { UsersService } from './users.service';
 type RequestUser = { user: { sub: string } };
 @Controller('users')
@@ -46,8 +52,8 @@ export class UsersController {
   @Patch('me/provider-profile') provider(@Req() r: RequestUser, @Body() d: ProviderProfileDto) {
     return this.users.providerProfile(r.user.sub, d);
   }
-  @Patch('me/avatar') avatar(@Req() r: RequestUser, @Body('url') url: string) {
-    return this.users.uploadAvatar(r.user.sub, url);
+  @Patch('me/avatar') avatar(@Req() r: RequestUser, @Body() dto: AvatarDto) {
+    return this.users.uploadAvatar(r.user.sub, dto.url);
   }
   @Get('providers/:id') publicProvider(@Param('id') id: string) {
     return this.users.publicProvider(id);

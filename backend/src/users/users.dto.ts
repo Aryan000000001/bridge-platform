@@ -5,6 +5,7 @@ import {
   IsInt,
   IsOptional,
   IsString,
+  IsUrl,
   Max,
   Min,
   MinLength,
@@ -42,4 +43,7 @@ export class AdminUserDto {
   @IsOptional() @IsBoolean() suspended?: boolean;
   @IsOptional() @IsString() providerStatus?: 'APPROVED' | 'REJECTED' | 'PENDING';
   @IsOptional() @IsString() rejectionReason?: string;
+}
+export class AvatarDto {
+  @IsUrl({ protocols: ['https'], require_protocol: true }) url!: string;
 }
