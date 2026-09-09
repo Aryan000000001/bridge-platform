@@ -46,6 +46,20 @@ This repository is organized as a pnpm + Turborepo monorepo with:
 5. Run the workspace:
    pnpm dev
 
-## Notes
+## Implemented Modules
 
-This repository contains the initial production-grade architecture foundation only. Application UI, authentication, APIs, and business logic are intentionally not implemented yet.
+- Customer, provider, and administrator web experiences
+- Authentication with OTP verification and password-reset flows
+- User, service catalog, booking, payment, review, chat, notification, and analytics APIs
+- Role-based access control, Prisma migrations, and production configuration validation
+
+## Verification
+
+Run the full workspace checks before merging or deploying:
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+```
