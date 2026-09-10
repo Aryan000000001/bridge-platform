@@ -22,4 +22,5 @@ jobs:
       - run: pnpm --filter @bridge/database exec prisma validate
         env:
           DATABASE_URL: postgresql://bridge:bridge@localhost:5432/bridge
+          DIRECT_URL: postgresql://bridge:bridge@localhost:5432/bridge
       - run: pnpm turbo run build
