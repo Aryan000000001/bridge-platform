@@ -8,7 +8,7 @@ import { NotificationPreferencesService } from './notification-preferences.servi
 import { NotificationPreferencesController } from './notification-preferences.controller';
 
 @Module({
-  imports: [DatabaseModule, EventEmitterModule, EmailModule],
+  imports: [DatabaseModule, EventEmitterModule.forRoot(), EmailModule],
   controllers: [NotificationController, NotificationPreferencesController],
   providers: [NotificationService, NotificationPreferencesService],
   exports: [NotificationService, NotificationPreferencesService],

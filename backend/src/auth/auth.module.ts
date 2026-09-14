@@ -10,7 +10,7 @@ import { VerificationTokenGuard } from './verification-token.guard';
 import { OtpSmsService } from './otp-sms.service';
 
 @Module({
-  imports: [JwtModule.register({ secret: appConfig.jwtSecret }), EmailModule],
+  imports: [JwtModule.register({ global: true, secret: appConfig.jwtSecret }), EmailModule],
   controllers: [AuthController],
   providers: [AuthService, JwtAuthGuard, RolesGuard, VerificationTokenGuard, OtpSmsService],
   exports: [AuthService, JwtAuthGuard, RolesGuard],

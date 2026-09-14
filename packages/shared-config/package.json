@@ -18,7 +18,8 @@
     "./tailwind": "./tailwind/tailwind.config.ts",
     "./env": {
       "types": "./env/index.d.ts",
-      "import": "./env/index.mjs"
+      "import": "./env/index.mjs",
+      "require": "./env/index.cjs"
     },
     "./build": "./build/turbo.json"
   },
