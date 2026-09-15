@@ -1,14 +1,10 @@
-import { ManagementPage } from '@/components/management-page';
-export default function P() {
+export default function DisputesPage() {
   return (
-    <ManagementPage
-      title="Disputes"
-      description="Review customer complaints, provider responses, and resolution status."
-      items={[
-        'BR-47902 · Payment concern',
-        'BR-47811 · Service quality',
-        'BR-47782 · Schedule issue',
-      ]}
-    />
+    <main className="p-4 sm:p-8">
+      <h1 className="text-3xl font-semibold">Disputes</h1>
+      <p className="mt-7 rounded-2xl border border-dashed p-8 text-muted">
+        No dispute records are available.
+      </p>
+    </main>
   );
 }

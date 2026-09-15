@@ -1,8 +1,8 @@
 /** Shared visual tokens for reusable customer-web components. */
 export const colors = {
-  primary: 'blue',
-  accent: 'emerald',
-  danger: 'rose',
+  primary: 'teal',
+  accent: 'mint',
+  danger: 'red',
   neutral: 'slate',
 } as const;
 export const spacing = {

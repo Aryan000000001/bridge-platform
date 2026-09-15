@@ -1,7 +1,7 @@
 'use client';
 import { Check, ChevronRight, Clock3, Download, FileText, MapPin, Phone } from 'lucide-react';
 import Link from 'next/link';
-import type { Booking, BookingStatus } from './mock-data';
+import type { Booking, BookingStatus } from './types';
 
 const styles: Record<BookingStatus, string> = {
   Pending: 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300',

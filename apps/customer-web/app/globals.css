@@ -9,16 +9,16 @@
 
   :root {
     color-scheme: light;
-    --background: 248 250 252;
-    --foreground: 15 23 42;
-    --muted: 71 85 105;
+    --background: 248 250 249;
+    --foreground: 31 41 55;
+    --muted: 100 116 139;
     --surface: 255 255 255;
     --border: 226 232 240;
     --field: 255 255 255;
-    --field-foreground: 15 23 42;
-    --field-placeholder: 148 163 184;
-    --field-border: 203 213 225;
-    --heading: 30 41 59;
+    --field-foreground: 31 41 55;
+    --field-placeholder: 100 116 139;
+    --field-border: 226 232 240;
+    --heading: 31 41 55;
   }
 
   .dark {
@@ -45,8 +45,8 @@
   h3 { color: rgb(var(--heading)); @apply font-semibold; }
   input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='hidden']), textarea, select { background-color: rgb(var(--field)) !important; border-color: rgb(var(--field-border)) !important; color: rgb(var(--field-foreground)) !important; box-shadow: 0 1px 2px rgb(15 23 42 / 0.05); }
   input::placeholder, textarea::placeholder { color: rgb(var(--field-placeholder)) !important; opacity: 1; }
-  input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='hidden']):focus, textarea:focus, select:focus { border-color: #2563eb !important; box-shadow: 0 0 0 3px rgb(37 99 235 / 0.18) !important; outline: none; }
-  .text-slate-400, .text-slate-500 { color: #475569 !important; }
+  input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='hidden']):focus, textarea:focus, select:focus { border-color: #0F766E !important; box-shadow: 0 0 0 3px rgb(15 118 110 / 0.18) !important; outline: none; }
+  .text-slate-400, .text-slate-500 { color: #64748B !important; }
   .dark .text-slate-400, .dark .text-slate-500, .dark .text-slate-600 { color: #cbd5e1 !important; }
 
 }

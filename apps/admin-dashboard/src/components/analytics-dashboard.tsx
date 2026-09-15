@@ -123,7 +123,7 @@ function AnalyticsContent({ data }: { data: AnalyticsOverview }) {
             <XAxis dataKey="date" tickFormatter={(value: string) => value.slice(5)} />
             <YAxis allowDecimals={false} />
             <Tooltip />
-            <Line type="monotone" dataKey="bookings" stroke="#1e3a8a" strokeWidth={3} />
+            <Line type="monotone" dataKey="bookings" stroke="#0F766E" strokeWidth={3} />
           </LineChart>
         </Chart>
         <Chart title="Paid revenue">
@@ -131,7 +131,7 @@ function AnalyticsContent({ data }: { data: AnalyticsOverview }) {
             <XAxis dataKey="date" tickFormatter={(value: string) => value.slice(5)} />
             <YAxis />
             <Tooltip formatter={(value: number) => formatCurrency(value)} />
-            <Bar dataKey="revenue" fill="#059669" radius={6} />
+            <Bar dataKey="revenue" fill="#16A34A" radius={6} />
           </BarChart>
         </Chart>
       </div>

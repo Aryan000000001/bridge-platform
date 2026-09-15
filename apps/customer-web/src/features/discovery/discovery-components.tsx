@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Clock3, MapPin } from 'lucide-react';
-import { type Service } from './mock-data';
+import { type Service } from './types';
 
 export function ServiceResultCard({ service }: { service: Service }) {
   const Icon = service.icon;

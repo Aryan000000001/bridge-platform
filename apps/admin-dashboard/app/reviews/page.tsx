@@ -1,10 +1,4 @@
-import { ManagementPage } from '@/components/management-page';
+import { ReviewsRecords } from '@/components/admin-records';
 export default function P() {
-  return (
-    <ManagementPage
-      title="Reviews"
-      description="Monitor ratings, customer reviews, and flagged content."
-      items={['Recent customer reviews', 'Flagged reviews', 'Provider rating insights']}
-    />
-  );
+  return <ReviewsRecords />;
 }
