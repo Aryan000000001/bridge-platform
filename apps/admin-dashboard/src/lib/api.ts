@@ -13,3 +13,5 @@ export const adminApi = createApiClient({
 export const setAdminAccessToken = (token: string) =>
   window.sessionStorage.setItem(accessKey, token);
 export const clearAdminAccessToken = () => window.sessionStorage.removeItem(accessKey);
+export const getAdminAccessToken = () =>
+  typeof window === 'undefined' ? null : window.sessionStorage.getItem(accessKey);

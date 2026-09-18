@@ -9,7 +9,9 @@ export default [
     languageOptions: {
       globals: {
         fetch: 'readonly',
+        clearTimeout: 'readonly',
         sessionStorage: 'readonly',
+        setTimeout: 'readonly',
         window: 'readonly',
       },
     },

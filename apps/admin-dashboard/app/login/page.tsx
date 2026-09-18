@@ -19,33 +19,37 @@ export default function Login() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const submit = async (values: z.infer<typeof s>) => {
     setSubmitError(null);
-    const response = await window.fetch(
-      `${process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000'}/auth/login`,
-      {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ identifier: values.email, password: values.password }),
-      },
-    );
-    const body: unknown = await response.json().catch(() => null);
-    if (
-      !response.ok ||
-      typeof body !== 'object' ||
-      body === null ||
-      !('accessToken' in body) ||
-      typeof body.accessToken !== 'string' ||
-      !('user' in body) ||
-      typeof body.user !== 'object' ||
-      body.user === null ||
-      !('role' in body.user) ||
-      body.user.role !== 'ADMIN'
-    ) {
-      setSubmitError('Sign in with a verified administrator account.');
-      return;
+    try {
+      const response = await window.fetch(
+        `${process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000'}/auth/login`,
+        {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier: values.email, password: values.password }),
+        },
+      );
+      const body: unknown = await response.json().catch(() => null);
+      if (
+        !response.ok ||
+        typeof body !== 'object' ||
+        body === null ||
+        !('accessToken' in body) ||
+        typeof body.accessToken !== 'string' ||
+        !('user' in body) ||
+        typeof body.user !== 'object' ||
+        body.user === null ||
+        !('role' in body.user) ||
+        body.user.role !== 'ADMIN'
+      ) {
+        setSubmitError('Sign in with a verified administrator account.');
+        return;
+      }
+      setAdminAccessToken(body.accessToken);
+      router.replace('/dashboard');
+    } catch {
+      setSubmitError('Unable to reach the BRidge API. Check the local backend and try again.');
     }
-    setAdminAccessToken(body.accessToken);
-    router.replace('/dashboard');
   };
   return (
     <main className="grid min-h-screen place-items-center bg-canvas p-5">
